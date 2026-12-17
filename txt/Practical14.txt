@@ -1,0 +1,61 @@
+### Practical 14 — Reports and Interactive Dashboards Using Tableau
+
+```markdown
+# Practical 14: Implementation and Analysis of Reports & Dashboards Using Tableau
+
+## Prerequisite
+Ensure you already have the following worksheets created from Practicals 12 and 13 using `Tableau_MCA_Practicals_12_15.csv`:
+- `City Sales`
+- `Monthly Sales`
+- `City Map`
+- Calculated field `Profit` = `[Sales] - [Cost]`
+
+---
+
+## Task 1: Create a City Sales Report with Grand Totals
+1. Click the **New Worksheet** icon and rename it to `City Report`.
+2. Drag **City** to the **Rows** shelf.
+3. Drag **Measure Names** (from Dimensions) to the **Columns** shelf.
+4. Drag **Measure Values** (from Measures) onto **Text** on the Marks card.
+5. In the **Measure Values** card that appears below Marks, remove any extra fields (such as `Latitude`, `Longitude`, or `Count`) by right-clicking them → **Remove** (or dragging them out).
+6. Keep only these three measures in the **Measure Values** card:
+   - `SUM(Cost)`
+   - `SUM(Profit)`
+   - `SUM(Sales)`
+   *(Drag them up/down inside the card to order them as `Sales`, `Cost`, `Profit` or whichever order you prefer.)*
+7. On the top menu, click **Analysis** → **Totals** → **Show Column Grand Totals**.
+
+### Expected Output
+- Text table with Grand Total row:
+  - **Mumbai:** Sales 36,000 | Cost 24,000 | Profit 12,000
+  - **Nagpur:** Sales 21,000 | Cost 14,000 | Profit 7,000
+  - **Nashik:** Sales 18,000 | Cost 13,000 | Profit 5,000
+  - **Pune:** Sales 27,000 | Cost 19,000 | Profit 8,000
+  - **Grand Total:** Sales **102,000** | Cost **70,000** | Profit **32,000**
+
+---
+
+## Task 2: Assemble the Sales Overview Dashboard
+1. Click the **New Dashboard** icon (the 4-square grid icon) at the bottom tab bar.
+2. Rename the dashboard tab to `Sales Overview`.
+3. In the left **Dashboard** pane under **Size**, set **Fixed size** to `1200 x 800` (or `Generic Desktop (1366 x 768)`).
+4. Check the **Show dashboard title** checkbox at the bottom-left.
+5. Make sure **Tiled** is selected at the bottom-left.
+6. Drag the four worksheets from the **Sheets** list onto the canvas in a 2×2 grid:
+   - **Top-Left:** `City Sales`
+   - **Top-Right:** `City Map`
+   - **Bottom-Left:** `Monthly Sales`
+   - **Bottom-Right:** `City Report`
+7. Keep the `Sales` size legend, `Profit` color legend, and filter cards visible on the right panel.
+
+---
+
+## Task 3: Configure and Test Dashboard Interactions (Cross-Filtering)
+1. Click the **City Sales** tile on the dashboard to select it, click its top-right dropdown arrow (**More Options**), and select **Filters** → **City**.
+2. On the newly added **City** filter card on the right, click its dropdown arrow → **Apply to Worksheets** → **All Using This Data Source**.
+3. Do the same for the **Order Date** filter card (if present): dropdown → **Apply to Worksheets** → **All Using This Data Source**.
+4. Select the **City Sales** tile again and click the **Use as Filter** (funnel) icon on its top-right border.
+5. **Test Cross-Filtering:**
+   - Click the **Mumbai** bar inside `City Sales`.
+   - Confirm that `City Map` isolates Mumbai, `Monthly Sales` updates to Mumbai's trend (10,000 → 12,000 → 14,000), and `City Report` updates to `Sales: 36,000 | Cost: 24,000 | Profit: 12,000`.
+   - Click the **Mumbai** bar again to deselect and restore all 4 cities and Grand Totals (`102,000 / 70,000 / 32,000`).
