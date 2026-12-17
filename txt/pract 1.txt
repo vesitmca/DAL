@@ -15,3 +15,11 @@ Prescriptive: What should we do? (association rules for product placement, dashb
 Q: Difference between supervised and unsupervised learning?
 
 Supervised learns from labeled data to predict known outcomes (regression, Naive Bayes, KNN, decision trees). Unsupervised finds hidden structure in unlabeled data (clustering, association rules).
+
+: What is R, and why is it widely used for data analytics?
+
+R is a free, open-source language built specifically for statistical computing and graphics (created by Ross Ihaka and Robert Gentleman). It offers built-in statistical models, strong plotting tools, and a large package repository (CRAN).
+
+Q: What is the difference between R and RStudio?
+
+R is the underlying programming language and execution engine. RStudio is the Integrated Development Environment (IDE) that provides the editor, console, environment pane, and plot viewer.
