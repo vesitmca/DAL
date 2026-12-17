@@ -1,5 +1,5 @@
 #To install R and explore the R environment by performing basic operations such as arithmetic calculations, variable assignment, data types, and simple commands.
-
+Welcome to dal
 a <- as.numeric(readline("Enter 1st number: "))
 b <- as.numeric(readline("Enter 2nd number: "))
 add <- a+b;
