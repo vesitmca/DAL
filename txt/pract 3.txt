@@ -1,54 +1,15 @@
-#To implement the following Data preprocessing techniques, like, Naming and Renaming variables, adding a new variable. Dealing with missing data. Dealing with categorical data. Data reduction using subsetting
+Q: Difference between NA, NaN, NULL, and Inf?
 
-STEP 0: READING DATA
-data <- read.csv("data1.csv")
-print(data)
+NA = missing value, NaN = not a number (0/0), Inf = infinity (1/0), NULL = empty/undefined object.
 
-Step 1: Naming and Renaming Variables
-#Renaming Column name (Variable name)
-colnames(data)[colnames(data) == "Emp_ID"] <- "Employee_ID"
-colnames(data)[colnames(data) == "Dept"] <- "Department"
+Q: How did you detect and impute missing values in students$Score?
 
-Step 2: Adding New Variables
-#CREATES A NEW COLUMN FIRST NAME AND TAKES ONLY FIRST NAME FROM THE
-COLUMN OF FULL NAME
-dataFirstName<-sub(".*","",dataFull.Name)
-# Add 'Bonus' calculated as 10% of 'Salary'
-dataBonus<-dataSalary * 0.10
-print(data)
+Detected using is.na(), sum(is.na()), and colSums(is.na()). Imputed using students$Score[is.na(students$Score)] <- mean(students$Score, na.rm = TRUE) (replaced NA with 80). A drawback of mean imputation is that it reduces variance.
 
-Step 3: Dealing with Missing Data
-dataDepartment[is.na(dataDepartment) | data$Department == ""] <- "Unknown"
-dataStatus[is.na(dataStatus) | data$Status == ""] <- "Active"
-#Missing Salary values with the Mean salary
-mean_sal <- mean(data$Salary, na.rm = TRUE)
-dataSalary[is.na(dataSalary)] <- mean_sal
-#Update Bonus for the newly imputed salaries
-dataBonus<-dataSalary * 0.10
-print(data)
+Q: What does na.rm = TRUE do?
 
-Step 4: Dealing with Categorical Data
-dataStatusCode<-ifelse(dataStatus == "Active", 1, 0)
-dataDeptCode<-as.numeric(as.factor(dataDepartment))
-print(data[, c("Department", "Dept_Code", "Status", "Status_Code")])
+It removes NA values before calculation; otherwise mean(students$Score) returns NA.
 
-Step 5: Data Reduction Using Subsetting
+Q: Nominal vs. Ordinal factors in R?
 
-(column subset)
-# A. Column Subsetting (Keep only key columns)
-data_sub_cols <- data[, c("Employee_ID", "First_Name", "Department", "Salary",
-"Status_Code")]
-print(data_sub_cols)
-
-(row subset)
-# B. Row Subsetting (Filter employees where Department is 'Tech')
-tech_employees <- data[data$Department == "Tech", ]
-print(tech_employees)
-
-(Row and col combined subset)
-# C. Row and Column Subsetting combined (High earners in Tech)
-high_tech <- data[data𝐷𝑒𝑝𝑎𝑟𝑡𝑚𝑒𝑛𝑡 == "𝑇𝑒𝑐ℎ"&𝑑𝑎𝑡𝑎Salary > 75000, c("Employee_ID",
-"First_Name", "Salary")]
-print(high_tech)
-
-
+Nominal (factor(students$Gender)) has unordered levels ("Female", "Male"). Ordinal (factor(..., levels = c("Low", "Medium", "High"), ordered = TRUE)) preserves order so comparisons like grade[1] < grade[2] work.
