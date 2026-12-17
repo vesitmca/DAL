@@ -1,0 +1,58 @@
+# Practical 12: Implementation of Various Data Visualization Techniques Using Tableau
+
+## Dataset Setup
+1. Open Tableau Public / Tableau Desktop.
+2. Click **Connect** → **To a File** → **Text File**.
+3. Select `Tableau_MCA_Practicals_12_15.csv` and open it.
+4. On the **Data Source** tab, verify all 12 rows load properly and check field data types:
+   - `Order Date` → Date
+   - `City`, `Category`, `Record ID` → String (Dimensions)
+   - `Sales`, `Cost`, `Latitude`, `Longitude` → Number (Measures)
+5. Go to **Sheet 1**. If `Record ID` appears under Measures, drag it up into the **Dimensions** section (so it stays discrete).
+
+---
+
+## Task 1: City Sales (Horizontal Bar Chart)
+1. Double-click the sheet tab at the bottom and rename it to `City Sales`.
+2. From the **Data** pane, drag **City** to the **Rows** shelf.
+3. Drag **Sales** to the **Columns** shelf (it automatically aggregates as `SUM(Sales)`).
+4. On the **Marks** card, change the dropdown from **Automatic** to **Bar**.
+5. Click the **Sort Descending** icon on the top toolbar so the highest-selling city appears first (Mumbai → Pune → Nagpur → Nashik).
+6. Drag **Sales** from the Data pane onto **Label** on the Marks card to display exact values at the end of each bar.
+7. On the top toolbar, change the fit dropdown from **Standard** to **Entire View**.
+
+### Expected Output
+- 4 horizontal bars totaling **102,000**:
+  - **Mumbai:** 36,000
+  - **Pune:** 27,000
+  - **Nagpur:** 21,000
+  - **Nashik:** 18,000
+
+---
+
+## Task 2: Monthly Sales (Continuous Line Chart)
+1. Click the **New Worksheet** icon at the bottom and rename it to `Monthly Sales`.
+2. Drag **Order Date** to the **Columns** shelf.
+3. Right-click the `YEAR(Order Date)` pill on the Columns shelf and choose the **second (continuous) Month** option (`Month` with "May 2015" style preview). The pill turns **green** as `MONTH(Order Date)`.
+4. Drag **Sales** to the **Rows** shelf (`SUM(Sales)`). Tableau automatically draws a line chart.
+5. (Optional) Drag **Sales** onto **Label** on the Marks card to show values at each point.
+6. Set the fit dropdown on the top toolbar to **Entire View**.
+
+### Expected Output
+- Continuous line across 3 months totaling **102,000**:
+  - **January 2026:** 29,000
+  - **February 2026:** 34,000
+  - **March 2026:** 39,000
+
+---
+
+## Task 3: Sales vs Cost (Disaggregated Scatter Plot)
+1. Click the **New Worksheet** icon and rename it to `Sales vs Cost`.
+2. Drag **Sales** to the **Columns** shelf (`SUM(Sales)`).
+3. Drag **Cost** to the **Rows** shelf (`SUM(Cost)`). Initially, Tableau shows a single aggregated point.
+4. Drag **Record ID** onto **Detail** on the Marks card to disaggregate the view into 12 individual transaction marks.
+5. Drag **Category** onto **Color** on the Marks card to differentiate `Software` (blue) and `Training` (orange).
+6. Drag **Record ID** onto **Tooltip** on the Marks card so hovering over any point shows its transaction ID.
+
+### Expected Output
+- 12 distinct plotted points showing a strong positive linear relationship between `Sales` and `Cost` (ranging from `Sales: 5,000, Cost: 4,000` up to `Sales: 14,000, Cost: 9,000`).
