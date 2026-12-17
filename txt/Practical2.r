@@ -1,9 +1,13 @@
-### 2. `Practical2.R` — Directory, Datasets, Attach/Detach, Console I/O, CSV/Excel & Binding
+### Practical 2
 
 ```R
+# Required libraries for Excel read/write
+library(writexl)
+library(readxl)
+
 # Working directory: getwd() and setwd()
 getwd()
-setwd("C:/Documents/VESIT/SEM-1-20260915T192629Z-1-001/PRACTICALS/DAL/Practical2")
+setwd("")
 getwd()
 
 # Built-in datasets: data() and workspace cleanup: rm()
@@ -47,6 +51,3 @@ name  <- c("Parth", "Raj", "Krish")
 marks <- c(78, 85, 91)
 r1 <- rbind(roll, marks)
 print(r1)
-```[cite: 12]
-
----
