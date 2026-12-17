@@ -1,15 +1,19 @@
+: What is data preprocessing and why is it necessary?
+
+Raw data is often incomplete, inconsistent, or noisy. Preprocessing cleans, transforms, and reduces the data so statistical analyses and machine learning models produce reliable results.
+
 Q: Difference between NA, NaN, NULL, and Inf?
 
-NA = missing value, NaN = not a number (0/0), Inf = infinity (1/0), NULL = empty/undefined object.
+NA: missing value. NaN: undefined mathematical result ("not a number", like 0/0). Inf: infinity (1/0). NULL: an empty/non-existent object.
 
-Q: How did you detect and impute missing values in students$Score?
+Q: What are the ways to handle missing data, and what is the drawback of mean imputation?
 
-Detected using is.na(), sum(is.na()), and colSums(is.na()). Imputed using students$Score[is.na(students$Score)] <- mean(students$Score, na.rm = TRUE) (replaced NA with 80). A drawback of mean imputation is that it reduces variance.
+Either delete incomplete rows (na.omit(), which loses data) or impute missing values using the mean (numeric), median (when outliers exist), or mode (categorical). Mean imputation is simple but reduces the variance of the dataset.
 
-Q: What does na.rm = TRUE do?
+Q: Nominal vs. Ordinal categorical data?
 
-It removes NA values before calculation; otherwise mean(students$Score) returns NA.
+Nominal categories have no inherent order (e.g., Gender, Species). Ordinal categories have a meaningful ranking (e.g., Low < Medium < High).
 
-Q: Nominal vs. Ordinal factors in R?
+Q: Normalization vs. Standardization?
 
-Nominal (factor(students$Gender)) has unordered levels ("Female", "Male"). Ordinal (factor(..., levels = c("Low", "Medium", "High"), ordered = TRUE)) preserves order so comparisons like grade[1] < grade[2] work.
+Normalization (min-max scaling) rescales values to [0, 1]. Standardization (z-score) centers data at mean 0 with standard deviation 1.
