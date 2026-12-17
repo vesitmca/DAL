@@ -1,19 +1,15 @@
-Q: Why do write_xlsx() and read_excel() require library()?
+Q: Difference between install.packages() and library()?
 
-Base R handles CSV/TXT natively (read.csv/write.csv), but Excel .xlsx files require installing writexl and readxl once via install.packages() and loading them with library() in every new session.
+install.packages() downloads and installs a package onto your computer once. library() loads that package into memory for the current R session and must be run every time you restart R.
 
-Q: What does row.names = FALSE do in write.csv()?
+Q: What is a working directory, and why do getwd() and setwd() matter?
 
-It prevents R from exporting the row index numbers (1, 2, 3...) as an extra unnamed column in the CSV.
+It is the default folder where R looks for input files and saves outputs. If it is wrong, functions like read.csv() will fail to find your file.
 
-Q: Why is attach() risky, and what happened after detach(mtcars)?
+Q: What is the risk of using attach()?
 
-attach() adds column names to R's search path, which risks masking (hiding existing variables with the same name). After detach(mtcars), calling mean(mpg) throws Error: object 'mpg' not found, proving it was removed from the search path.
+attach() adds a data frame's columns to R's search path so you can reference them directly without df$. The risk is masking, where a column name accidentally hides another variable with the same name. detach() removes it again.
 
-Q: Difference between cbind() and rbind() on vectors?
+Q: What is the difference between cbind() and rbind()?
 
-cbind(roll, marks) binds vectors side-by-side into columns (3 × 2 matrix). rbind(roll, marks) stacks them as rows (2 × 3 matrix). Both return a matrix, so mixing strings with numbers coerces all numbers to characters.
-
-Q: Difference between readline() and scan()?
-
-readline() reads a single line as a character string (numbers need as.numeric()). scan(n = 3) reads 3 numeric values directly into a vector.
+cbind() combines objects side-by-side by columns (matching row counts required). rbind() stacks them by rows (matching column counts required).
