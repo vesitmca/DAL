@@ -1,22 +1,19 @@
-#Implement the basic R-Commands
-name <- c("Piyush", "Raj")
-age <- c(25, 30)
+Q: Why do write_xlsx() and read_excel() require library()?
 
-#reading cbind
-people_c <- cbind(name, age)
-print(people_c)
+Base R handles CSV/TXT natively (read.csv/write.csv), but Excel .xlsx files require installing writexl and readxl once via install.packages() and loading them with library() in every new session.
 
-#reading rbind
-people_r <- rbind(name, age)
-print(people_r)
+Q: What does row.names = FALSE do in write.csv()?
 
-#writing data
-new_person <- c("Yug", 35)
+It prevents R from exporting the row index numbers (1, 2, 3...) as an extra unnamed column in the CSV.
 
-all_people_c <- cbind(people_c, new_person)
+Q: Why is attach() risky, and what happened after detach(mtcars)?
 
-print(all_people_c)
+attach() adds column names to R's search path, which risks masking (hiding existing variables with the same name). After detach(mtcars), calling mean(mpg) throws Error: object 'mpg' not found, proving it was removed from the search path.
 
-all_people_r <- rbind(people_c, new_person)
+Q: Difference between cbind() and rbind() on vectors?
 
-print(all_people_r)
+cbind(roll, marks) binds vectors side-by-side into columns (3 × 2 matrix). rbind(roll, marks) stacks them as rows (2 × 3 matrix). Both return a matrix, so mixing strings with numbers coerces all numbers to characters.
+
+Q: Difference between readline() and scan()?
+
+readline() reads a single line as a character string (numbers need as.numeric()). scan(n = 3) reads 3 numeric values directly into a vector.
