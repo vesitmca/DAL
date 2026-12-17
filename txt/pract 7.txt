@@ -1,1 +1,17 @@
+Q: What is the Normal Distribution and the Empirical Rule?
+A: A continuous, symmetric, bell-shaped distribution defined by its mean (center) and standard deviation (spread), where mean = median = mode. By the Empirical Rule, roughly 68% of values lie within 1 SD, 95% within 2 SD, and 99.7% within 3 SD of the mean.
 
+Q: What is the Binomial Distribution?
+A: A discrete probability distribution giving the probability of exactly k successes in n independent trials, where each trial has only two outcomes (success/failure) and constant probability p. Its mean is np and variance is np(1 - p).
+
+Q: What is Univariate Analysis vs. Bivariate Analysis?
+A: Univariate examines one variable at a time (central tendency: mean/median/mode; dispersion: range/variance/SD/IQR; shape: skewness/outliers). Bivariate examines the relationship between two variables (scatterplots, correlation, regression, cross-tables, chi-squared test).
+
+Q: What is the Chi-Square (Chi^2) Test of Independence?
+A: A hypothesis test for two categorical variables. Its null hypothesis is that the two variables are independent. It compares observed table counts to expected counts; if the p-value is < 0.05, we reject independence and conclude they are associated.
+
+Q: What is a Q-Q plot and the Shapiro-Wilk test?
+A: Both check for normality. On a Q-Q plot, points following the diagonal line indicate normality. The Shapiro-Wilk test has the null hypothesis that the data is normal (p > 0.05 means normality is not rejected).
+
+Q: What is a p-value?
+A: The probability of observing a result at least as extreme as yours assuming the null hypothesis is true. A small p-value (< 0.05) provides evidence against the null hypothesis.
