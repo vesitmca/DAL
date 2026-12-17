@@ -1,0 +1,20 @@
+Q: What is Tableau and how does it differ from R?
+A: Tableau is a no-code visual analytics platform for connecting to data and building interactive charts, maps, and dashboards via drag-and-drop. R is a programming language better suited for exact statistical modeling, scripting, and custom algorithms.
+
+Q: Dimensions (Blue Pills) vs. Measures (Green Pills)?
+A: Dimensions are qualitative/categorical or discrete fields (e.g., City, Category, Order Date) that group and slice data. Measures are quantitative numeric fields (e.g., Sales, Cost) that are automatically aggregated (SUM, AVG, MIN, MAX).
+
+Q: Symbol Map vs. Filled (Choropleth) Map (Practical 13)?
+A: A symbol map places sized/colored markers at exact coordinate points (cities). A filled map shades entire geographic polygons (states or countries) by a gradient.
+
+Q: What is the difference between a Report (Crosstab) and a Dashboard (Practical 14)?
+A: A report is a structured text table showing exact numbers and grand totals. A dashboard combines multiple worksheets (charts, maps, tables) onto one interactive canvas with linked cross-filtering.
+
+Q: Row-Level vs. Aggregate Calculated Fields (Practical 15)?
+A: Row-level ([Sales] - [Cost]) calculates on each individual record before aggregation. Aggregate (SUM([Profit]) / SUM([Sales])) calculates after grouping to produce the true weighted ratio.
+
+Q: What is a FIXED LOD expression, and how do Context Filters affect it (Practical 15)?
+A: A FIXED Level-of-Detail expression ({ FIXED [City] : SUM([Sales]) }) computes aggregations at a fixed granularity independent of the view. Because Context Filters run before FIXED LODs while regular Dimension Filters run after, a regular filter leaves the FIXED total unchanged until it is promoted to Context.
+
+Q: What is a Parameter in Tableau?
+A: A user-controlled workbook variable (like a slider for Top N) that dynamically feeds into filters, calculations, or reference lines without modifying the underlying formula.
