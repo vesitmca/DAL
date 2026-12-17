@@ -1,0 +1,29 @@
+#To implement the Apriori algorithm in R to perform Market Basket Analysis for discovering association rules between items in transactional data.
+
+Steps:
+1: LOAD AND INSPECT DATASET
+2: IMPLEMENT APRIORI ALGORITHM
+3: ANALYSIS & FILTERING OF RULES
+4: VISUALIZATION OF RULES
+CODE:
+library(arules)
+# Part 1: Load and inspect
+Groceries <- read.transactions("my_transactions.csv", format = "basket", sep =",")
+summary(Groceries)
+itemFrequencyPlot(Groceries, topN = 10, col = "steelblue", main = "Top 10 Most Frequent Items")
+# Part 2: Mine rules
+rules <- apriori(Groceries, parameter = list(supp = 0.1, conf = 0.6, maxlen = 4))
+summary(rules)
+# Part 3: Analyze and filter
+sorted_rules <- sort(rules, by = "lift", decreasing = TRUE)
+inspect(sorted_rules[1:5])
+inspect(subset(rules, rhs %pin% "whole milk"))
+# Part 4: Visualize (Base R - No arulesViz required)
+quality_df <- quality(rules)
+plot(quality_df𝑠𝑢𝑝𝑝𝑜𝑟𝑡, 𝑞𝑢𝑎𝑙𝑖𝑡𝑦 confidence,
+𝑑
+𝑓
+col = "steelblue", pch = 19, cex = 1.2,
+xlab = "Support", ylab = "Confidence",
+main = "Support vs Confidence Scatter Plot")
+grid()

@@ -1,0 +1,78 @@
+#To Implement Vectors, matrix, List, Factor, Data frame, and Tables.
+#PROGRAM 1: VECTOR OPERATIONS
+#CODE:
+vec1 <- c(10, 20, 30, 40, 50)
+vec2 <- c(1, 2, 3, 4, 5)
+# Arithmetic, Filtering, and Summary
+vec_add <- vec1 + vec2
+gt_thirty <- vec1[vec1 > 30]
+v_mean <- mean(vec1)
+print(vec_add)
+print(gt_thirty)
+print(v_mean)
+
+PROGRAM 2: MATRIX OPERATIONS
+CODE:
+mat1 <- matrix(1:9, nrow = 3, ncol = 3, byrow = TRUE)
+mat2 <- matrix(c(9, 8, 7, 6, 5, 4, 3, 2, 1), nrow = 3, ncol = 3)
+# Multiplication, Transpose, and Row Sums
+mat_prod <- mat1 %*% mat2
+mat_trans <- t(mat1)
+r_sums <- rowSums(mat1)
+print(mat_prod)
+print(mat_trans)
+print(r_sums)
+
+PROGRAM 3: LIST OPERATIONS
+CODE:
+my_list <- list(
+Student_ID = 101,
+Name = "Alex",
+Marks = c(85, 90, 88)
+)
+# Accessing and Modifying Elements
+student_name <- my_list$Name
+second_mark <- my_list[["Marks"]][2]
+my_list$City <- "Chicago" # Adding new element
+print(my_list)
+print(second_mark)
+
+PROGRAM 4: FACTOR OPEARTIONS
+CODE:
+gender_vec <- c("Male", "Female", "Female", "Male", "Female")
+gender_factor <- factor(gender_vec)
+education_vec <- c("Bachelor", "Master", "PhD", "Bachelor", "Master")
+education_factor <- factor(
+education_vec,
+levels = c("Bachelor", "Master", "PhD"),
+ordered = TRUE
+)
+# Summary and Inspection
+print(summary(gender_factor))
+print(education_factor)
+
+
+PROGRAM 5: DATA FRAME OPERATIONS
+CODE:
+df <- data.frame(
+ID = 1:4,
+Name = c("Anna", "Bob", "Charlie", "Diana"),
+Age = c(23, 25, 22, 24),
+Score = c(88.5, 92.0, 79.5, 95.0)
+)
+high_scorers <- df[df$Score > 85, ]
+df$Passed<-df$Score >= 80
+print(df)
+print(high_scorers)
+
+PROGRAM 6: TABLE OPERATIONS
+CODE:
+dept <- c("CS", "IT", "CS", "ECE", "IT", "CS", "ECE", "IT")
+grade <- c("A", "B", "A", "A", "C", "B", "B", "A")
+dept_table <- table(dept)
+cross_table <- table(Department = dept, Grade = grade)
+prop_tab <- prop.table(cross_table)
+print(dept_table)
+print(cross_table)
+print(round(prop_tab, 2))
+

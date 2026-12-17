@@ -1,0 +1,22 @@
+#Implement the basic R-Commands
+name <- c("Piyush", "Raj")
+age <- c(25, 30)
+
+#reading cbind
+people_c <- cbind(name, age)
+print(people_c)
+
+#reading rbind
+people_r <- rbind(name, age)
+print(people_r)
+
+#writing data
+new_person <- c("Yug", 35)
+
+all_people_c <- cbind(people_c, new_person)
+
+print(all_people_c)
+
+all_people_r <- rbind(people_c, new_person)
+
+print(all_people_r)

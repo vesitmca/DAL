@@ -1,0 +1,31 @@
+#To implement Simple and Multiple Linear Regression models in R and evaluate model assumptions using diagnostic graphical plots.
+
+#CODE:
+# Part 0: Clear Environment and Reset Graphics
+rm(list = ls())
+graphics.off()
+# Load built-in dataset
+data(mtcars)
+# 1. Model Building (Multiple Linear Regression)
+model <- lm(mpg ~ hp + wt, data = mtcars)
+cat("--- REGRESSION MODEL SUMMARY ---\n")
+print(summary(model))
+# 2. Linear Fit Visualization (Simple Linear Regression)
+# Fit simple model for 2D visualization
+simple_model <- lm(mpg ~ wt, data = mtcars)
+# Scatter plot with fitted regression line
+par(mfrow = c(1, 1))
+plot(mtcars$wt, mtcars$mpg,
+main = "Linear Regression Fit: MPG vs Weight",
+xlab = "Weight (1000 lbs)",
+ylab = "Miles Per Gallon (MPG)",
+pch = 19,
+col = "darkblue")
+abline(simple_model, col = "red", lwd = 2)
+# 3. Graphical Diagnostics (4-Panel Residual Analysis)
+# Set layout to 2x2 grid for standard regression diagnostics
+par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+# Generate 4 diagnostic plots (Residuals vs Fitted, Normal Q-Q, Scale-Location, Residuals vs Leverage)
+plot(model)
+# Reset graphics layout to default 1x1 grid
+par(mfrow = c(1, 1))
