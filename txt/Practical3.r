@@ -1,4 +1,4 @@
-### 3. `Practical3.R` — Data Preprocessing Techniques
+### Practical 3
 
 ```R
 # Naming and renaming variables
@@ -66,6 +66,3 @@ subset(mtcars, cyl == 4, select = c(mpg, cyl, hp))
 small_iris <- iris[iris$Species == "setosa", c("Sepal.Length", "Species")]
 dim(small_iris)
 head(small_iris)
-```[cite: 13]
-
----
