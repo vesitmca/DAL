@@ -1,31 +1,14 @@
-#To implement Simple and Multiple Linear Regression models in R and evaluate model assumptions using diagnostic graphical plots.
+Q: What is Simple Linear Regression and the Method of Least Squares?
+A: It models the linear relationship between one independent variable (x) and one continuous dependent variable (y) as y = b0 + b1*x + e. Least Squares finds the intercept (b0) and slope (b1) that minimize the sum of squared residuals (actual minus predicted).
 
-#CODE:
-# Part 0: Clear Environment and Reset Graphics
-rm(list = ls())
-graphics.off()
-# Load built-in dataset
-data(mtcars)
-# 1. Model Building (Multiple Linear Regression)
-model <- lm(mpg ~ hp + wt, data = mtcars)
-cat("--- REGRESSION MODEL SUMMARY ---\n")
-print(summary(model))
-# 2. Linear Fit Visualization (Simple Linear Regression)
-# Fit simple model for 2D visualization
-simple_model <- lm(mpg ~ wt, data = mtcars)
-# Scatter plot with fitted regression line
-par(mfrow = c(1, 1))
-plot(mtcars$wt, mtcars$mpg,
-main = "Linear Regression Fit: MPG vs Weight",
-xlab = "Weight (1000 lbs)",
-ylab = "Miles Per Gallon (MPG)",
-pch = 19,
-col = "darkblue")
-abline(simple_model, col = "red", lwd = 2)
-# 3. Graphical Diagnostics (4-Panel Residual Analysis)
-# Set layout to 2x2 grid for standard regression diagnostics
-par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
-# Generate 4 diagnostic plots (Residuals vs Fitted, Normal Q-Q, Scale-Location, Residuals vs Leverage)
-plot(model)
-# Reset graphics layout to default 1x1 grid
-par(mfrow = c(1, 1))
+Q: What are the 4 assumptions of Linear Regression?
+A: Linearity, Independence of errors, Normality of residuals, and Homoscedasticity (constant variance of residuals).
+
+Q: What is R^2 (Coefficient of Determination)?
+A: The proportion of variance in the dependent variable explained by the model (0 to 1). Higher generally means a better fit, but residual plots must still be checked for curves (like in the women dataset).
+
+Q: Confidence Interval vs. Prediction Interval?
+A: A confidence interval estimates the mean response at a given x (narrower). A prediction interval estimates a single new observation (wider).
+
+Q: What is extrapolation, and why is it risky?
+A: Predicting outside the observed range of x. The linear pattern may not hold outside that range, making predictions unreliable.
