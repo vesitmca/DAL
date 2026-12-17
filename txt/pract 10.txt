@@ -1,114 +1,20 @@
-#To Implement and analyze Classification algorithms: Naive Bayesian, K-Nearest Neighbour, DT(ID3, C4.5).
-#CODE:
-#Part A: Naive Bayes & KNN on Iris===========================
-data(iris)
-set.seed(42)
-idx <- sample(1:nrow(iris), 0.7 * nrow(iris)) # 70:30 split
-train <- iris[idx, ]
-test <- iris[-idx, ]
-classes <- levels(iris$Species)
-accuracy <- function(actual, pred) round(mean(actual == pred), 4)
-conf_mat <- function(actual, pred)
-table(Actual = actual, Predicted = factor(pred, levels = classes))
+Q: Classification vs. Regression vs. Clustering?
+A: Classification predicts a discrete class label (supervised). Regression predicts a continuous number (supervised). Clustering groups unlabeled data (unsupervised).
 
-#1. Gaussian Naive Bayes -----------------
-priors <- table(train$Species) / nrow(train)
-mu <- sapply(classes, function(c) colMeans(train[train$Species == c, 1:4]))
-sdv <- sapply(classes, function(c) apply(train[train$Species == c, 1:4], 2, sd))
-nb_predict_one <- function(x) {
-scores <- sapply(classes, function(c)
-log(as.numeric(priors[c])) + sum(dnorm(x, mu[, c], sdv[, c], log = TRUE)))
-classes[which.max(scores)]
-}
-pred_nb <- apply(test[, 1:4], 1, function(r) nb_predict_one(as.numeric(r)))
-cat("=== Naive Bayes ===\n")
-print(conf_mat(test$Species, pred_nb))
-cat("Accuracy:", accuracy(as.character(test$Species), pred_nb), "\n\n")
-#2. K-Nearest Neighbour ---------------------------
-train_x <- as.matrix(train[, 1:4])
-train_y <- as.character(train$Species)
-test_x <- as.matrix(test[, 1:4])
-knn_predict <- function(train_x, train_y, test_x, k) {
-apply(test_x, 1, function(r) {
-d <- sqrt(rowSums((t(t(train_x) - r))^2)) # Euclidean distance
-nn <- order(d)[1:k] # k nearest neighbours
-votes <- table(train_y[nn])
-names(votes)[which.max(votes)] # majority vote
-})
-}
-cat("=== KNN ===\n")
-for (k in c(1, 3, 5, 7, 9)) {
-p <- knn_predict(train_x, train_y, test_x, k)
-cat("k =", k, " Accuracy:", accuracy(as.character(test$Species), p), "\n")
-}
-pred_knn5 <- knn_predict(train_x, train_y, test_x, 5)
-cat("\nConfusion matrix for k = 5:\n")
-print(conf_mat(test$Species, pred_knn5))
+Q: Why split data into training and test sets?
+A: To evaluate how well the model generalizes to unseen data and to detect overfitting (memorizing training noise).
 
-#Part B: ID3 & C4.5 on Play Tennis =================================
-data <- data.frame(
-Outlook = c("Sunny", "Sunny", "Overcast", "Rain", "Rain", "Rain", "Overcast",
-“Sunny", "Sunny", "Rain", "Sunny", "Overcast", "Overcast", "Rain"),
-Temp = c("Hot", "Hot", "Hot", "Mild", "Cool", "Cool", "Cool”, "Mild", "Cool", "Mild", "Mild", "Mild", "Hot", "Mild"),
-Humidity = c("High", "High", "High", "High", "Normal", "Normal", "Normal", "High", "Normal", "Normal", "Normal", "High", "Normal", "High"),
-Wind = c("Weak", "Strong", "Weak", "Weak", "Weak", "Strong", "Strong", "Weak", "Weak", "Weak", "Strong", "Strong", "Weak", "Strong"),
-Play = c("No", "No", "Yes", "Yes", "Yes", "No", "Yes", "No", "Yes", "Yes", "Yes", "Yes", "Yes", "No"),
-stringsAsFactors = FALSE)
-entropy <- function(y) { p <- table(y) / length(y); -sum(p * log2(p)) }
-info_gain <- function(df, a, t) {
-rem <- sum(sapply(split(df[[t]], df[[a]]),
-function(s) length(s) / nrow(df) * entropy(s)))
-entropy(df[[t]]) - rem
-}
-split_info <- function(df, a) entropy(df[[a]])
-gain_ratio <- function(df, a, t) {
-si <- split_info(df, a)
-if (si == 0) 0 else info_gain(df, a, t) / si
-}
-build_tree <- function(df, target, attrs, measure) {
-if (length(unique(df[[target]])) == 1) return(df[[target]][1])
-if (length(attrs) == 0) return(names(which.max(table(df[[target]]))))
-scores <- sapply(attrs, function(a) measure(df, a, target))
-best <- attrs[which.max(scores)]
-node <- list(attribute = best, branches = list())
-for (v in unique(df[[best]])) {
-sub <- df[df[[best]] == v, ]
-node$branches[[v]] <- build_tree(sub, target, setdiff(attrs, best), measure)
-}
-node
-}
-print_tree <- function(node, indent = 0) {
-if (!is.list(node)) { cat(strrep(" ", indent), "-> ", node, "\n", sep = "");
-return(invisible()) }
-for (v in sort(names(node$branches))) {
-cat(strrep(" ", indent), "[", node$attribute, " = ", v, "]\n", sep = "")
-print_tree(node$branches[[v]], indent + 1)
-}
-}
-predict_tree <- function(node, row) {
-while (is.list(node)) node <- node𝑏𝑟𝑎𝑛𝑐ℎ𝑒𝑠[[𝑟𝑜𝑤[[𝑛𝑜𝑑𝑒attribute]] ]]
-node
-}
-feats <- c("Outlook", "Temp", "Humidity", "Wind")
-cat("\n=== Play Tennis dataset ===\n")
-cat("Entropy of target:", round(entropy(data$Play), 4), "\n\n")
-tab <- data.frame(
-Attribute = feats,
-InfoGain = round(sapply(feats, function(a) info_gain(data, a, "Play")), 4),
-SplitInfo = round(sapply(feats, function(a) split_info(data, a)), 4),
-GainRatio = round(sapply(feats, function(a) gain_ratio(data, a, "Play")), 4),
-row.names = NULL)
-print(tab)
-new_case <- list(Outlook = "Sunny", Temp = "Cool", Humidity = "High", Wind =
-"Strong")
-for (m in list(list("ID3 (Information Gain)", info_gain),
-list("C4.5 (Gain Ratio)", gain_ratio))) {
-tree <- build_tree(data, "Play", feats, m[[2]])
-cat("\n", m[[1]], " tree:\n", sep = "")
-print_tree(tree)
-pred <- sapply(1:nrow(data), function(i) predict_tree(tree, as.list(data[i, ])))
-cat("Training accuracy:", round(mean(pred == data$Play), 4), "\n")
-cat("Prediction for Sunny/Cool/High/Strong ->", predict_tree(tree, new_case),
-"\n")
-}
+Q: Explain Naive Bayes and why it is called "naive."
+A: It uses Bayes' theorem to choose the class with the highest posterior probability. It is "naive" because it assumes all features are conditionally independent given the class label.
 
+Q: Explain KNN, choosing k, and why feature scaling is required.
+A: A lazy learner that classifies a new point by majority vote among its k closest training points (using Euclidean distance). Small k is noisy; large k blurs boundaries; odd k prevents ties. Scaling (min-max normalization) is required so large-range features do not dominate distance.
+
+Q: Entropy, Information Gain (ID3), and Gain Ratio (C4.5)?
+A: Entropy measures class impurity (0 = pure, 1 = 50/50 split). Information Gain measures how much entropy drops after splitting on an attribute (used by ID3). Because Information Gain favors attributes with many distinct values, C4.5 uses Gain Ratio (Gain / SplitInfo), supports continuous thresholds, handles missing values, and prunes trees to reduce overfitting.
+
+Q: Define Confusion Matrix, Accuracy, Precision, and Recall.
+A: A confusion matrix tabulates predicted vs. actual classes.
+- Accuracy = correct / total
+- Precision = TP / (TP + FP)
+- Recall = TP / (TP + FN)
