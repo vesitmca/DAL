@@ -1,0 +1,76 @@
+# Practical 15: Implementation of Advanced Functions in Tableau
+
+## Prerequisite
+Connect `Tableau_MCA_Practicals_12_15.csv` and ensure `Record ID` is a Dimension.
+
+---
+
+## Task 1: Row-Level and Aggregate Calculated Fields
+1. Click **Analysis** → **Create Calculated Field...** and create these four fields one by one:
+   - **Profit** (Row-level):
+     `[Sales] - [Cost]`
+   - **Profit Margin** (Aggregate):
+     `SUM([Profit]) / SUM([Sales])`
+     *(After clicking OK, right-click `Profit Margin` in the Data pane → **Default Properties** → **Number Format...** → **Percentage**, 1 decimal place.)*
+   - **Sales Band** (Row-level conditional):
+     `IF [Sales] >= 10000 THEN "High" ELSE "Standard" END`
+   - **Month Start** (Row-level date truncation):
+     `DATETRUNC("month", [Order Date])`
+2. Open a new worksheet and rename it to `Calculated Fields`.
+3. Drag **Record ID**, **City**, and **Sales Band** onto the **Rows** shelf.
+4. Drag **Measure Names** onto the **Columns** shelf.
+5. Drag **Measure Values** onto **Text** on the Marks card.
+6. In the **Measure Values** card, keep only: `SUM(Sales)`, `SUM(Profit)`, and `AGG(Profit Margin)`.
+7. Click **Analysis** → **Totals** → **Show Column Grand Totals**.
+
+### Expected Output
+- 12 rows (4 labeled `High`: R01, R02, R03, R06; 8 labeled `Standard`).
+- Grand Total: Sales `102,000` | Profit `32,000` | Profit Margin `31.4%`.
+
+---
+
+## Task 2: Running Total (Quick Table Calculation)
+1. Right-click the `Monthly Sales` worksheet tab and click **Duplicate** (or rebuild it with continuous `MONTH(Order Date)` on Columns and `SUM(Sales)` on Rows).
+2. Rename the duplicated sheet to `Cumulative Sales`.
+3. Right-click `SUM(Sales)` on the **Rows** shelf → **Quick Table Calculation** → **Running Total**.
+4. Right-click `SUM(Sales)` on Rows again → **Compute Using** → **Table (Across)**.
+5. Verify the small delta (`Δ`) icon appears inside the `SUM(Sales)` pill.
+6. Drag **Sales** onto **Label** (or right-click `SUM(Sales)` on Rows and copy it to Label with Ctrl+Drag) so cumulative totals show on the line.
+
+### Expected Output
+- Line rises cumulatively: **January:** `29,000` → **February:** `63,000` → **March:** `102,000`.
+
+---
+
+## Task 3: FIXED Level-of-Detail (LOD) Expression vs. Context Filters
+1. Create a calculated field:
+   - Name: `City Total`
+   - Formula: `{ FIXED [City] : SUM([Sales]) }`
+2. Open a new worksheet and rename it to `FIXED LOD Test`.
+3. Drag **City** onto the **Rows** shelf.
+4. Drag **City Total** onto **Text** on the Marks card.
+5. **Important:** Right-click `SUM(City Total)` → **Measure (Sum)** → **Minimum** (`MIN(City Total)`). *(Using `SUM` triples each city total because there are 3 rows per city.)*
+6. Drag **Order Date** onto the **Filters** shelf → select **Month / Year** → **Next** → check **January 2026** only → **OK**.
+   - **Observe BEFORE Context Filter:** Values stay at full Q1 totals (`Mumbai: 36,000`, `Pune: 27,000`, `Nagpur: 21,000`, `Nashik: 18,000`) because regular dimension filters run *after* FIXED LODs.
+7. Right-click the `MY(Order Date)` pill on the Filters shelf and click **Add to Context**. The pill turns **grey**.
+   - **Observe AFTER Context Filter:** Values update to January-only totals (`Mumbai: 10,000`, `Pune: 8,000`, `Nagpur: 6,000`, `Nashik: 5,000`) because context filters run *before* FIXED LODs.
+
+---
+
+## Task 4: Parameter-Controlled Top N City Filter
+1. In the **Data** pane, click the small dropdown arrow next to the search bar → **Create Parameter...**
+   - Name: `Top N`
+   - Data type: `Integer`
+   - Current value: `2`
+   - Allowable values: **Range** → Minimum: `1`, Maximum: `4`, Step size: `1`
+   - Click **OK**.
+2. Right-click the `City Sales` worksheet tab → **Duplicate**, and rename it to `Top N Cities`.
+3. Drag **City** onto the **Filters** shelf.
+4. In the Filter dialog, open the **Top** tab.
+5. Select **By field**: `Top` → choose **`Top N`** from the dropdown → by **`Sales`** → **`Sum`**. Click **OK**.
+6. In the bottom-left **Parameters** section, right-click **Top N** → **Show Parameter**.
+7. Test the **Top N** slider on the right:
+   - `N = 2` → Mumbai & Pune
+   - `N = 3` → Mumbai, Pune & Nagpur
+   - `N = 4` → All 4 cities
+   - `N = 1` → Mumbai only
