@@ -1,7 +1,3 @@
-Histogram vs. Bar chart?
-
-A histogram plots a single continuous variable grouped into bins with touching bars (shows distribution/skewness). A bar chart plots discrete categories with gaps between bars.
-
 Q: What does a boxplot show (five-number summary)?
 
 Minimum, Q1, Median, Q3, and Maximum. The box is the IQR (Q3 - Q1), whiskers extend to 1.5 × IQR, and points beyond are plotted as outliers.
@@ -10,6 +6,18 @@ Q: High-level vs. Low-level plotting functions?
 
 High-level (hist, boxplot, barplot, plot, pie) start a new chart. Low-level (lines, abline, legend, text, points) add elements onto the existing chart.
 
-Q: What do type = "o", beside = TRUE, and horiz = TRUE do?
+Q: Histogram vs. Bar chart?
 
-type = "o" overlays points and lines on a line graph. beside = TRUE makes grouped bars side-by-side instead of stacked. horiz = TRUE makes a horizontal bar chart.
+A histogram shows the distribution of a single continuous numeric variable divided into bins, with touching bars. A bar chart compares discrete categories, with gaps between bars.
+
+Q: What is a Boxplot (five-number summary)?
+
+A visual summary showing the Minimum, First Quartile (Q1), Median, Third Quartile (Q3), and Maximum. The box spans the Interquartile Range (IQR = Q3 - Q1), whiskers extend up to 1.5 × IQR, and points beyond are outliers.
+
+Q: When do you use a Scatterplot vs. a Line Graph?
+
+A scatterplot shows the relationship (direction, strength, outliers) between two numeric variables. A line graph shows trends over an ordered variable, usually time.
+
+Q: What are the drawbacks of a Pie Chart?
+
+Humans are poor at comparing angles and slice areas, so pie charts only work well when there are very few categories that add up to a whole.
