@@ -1,15 +1,23 @@
-Q: How did you detect outliers programmatically?
+Q: What is EDA?
 
-Using boxplot.stats(iris$Sepal.Width)$out, which returned 4.4, 4.1, 4.2, 2.0.
+Exploratory Data Analysis (popularized by John Tukey) is the process of inspecting data with summary statistics and visualizations before modeling—to understand structure, spot missing values and outliers, and discover patterns.
 
-Q: Pearson vs. Spearman vs. Kendall in cor()?
+Q: What is Correlation, and how is r interpreted?
 
-pearson (default): linear relationship on numeric data, sensitive to outliers. spearman: rank-based, captures monotonic relationships, robust to outliers. kendall: concordant/discordant pairs for ordinal/small datasets.
+It measures the strength and direction of a linear relationship between two numeric variables, ranging from -1 to +1. Near +1 = strong positive, near -1 = strong negative, near 0 = little or no linear relationship.
 
-Q: What does corrplot() show with method = "circle", "number", and "color"?
+Q: Pearson vs. Spearman vs. Kendall correlation?
 
-Circle size and color intensity show the magnitude and sign of correlation (blue = positive, red = negative).
+Pearson: Measures linear relationship on numeric data; sensitive to outliers.
+
+Spearman: Rank-based; measures any monotonic relationship and is robust to outliers.
+
+Kendall: Based on concordant/discordant pairs; suits small samples and ordinal data.
 
 Q: Does correlation imply causation?
 
-No—it only measures strength and direction of association (-1 to +1). High correlation between predictors also signals multicollinearity.
+No. Two variables can move together due to coincidence or a third confounding factor.
+
+Q: What is multicollinearity?
+
+When two or more predictor variables are strongly correlated with each other (like petal length and petal width), which can make regression coefficients unstable.
