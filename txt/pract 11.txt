@@ -1,49 +1,22 @@
-#To Implement K-Means and hierarchical clustering algorithms.
+Q: What is Clustering, and how does it differ from Classification?
+A: Grouping objects so items in the same cluster are more similar to each other than to items in other clusters. It is unsupervised (no predefined class labels), whereas classification is supervised.
 
-#CODE:
-# Load and scale data
-data(iris)
-x <- iris[, 1:4] # ignore the Species label (unsupervised)
-x_scaled <- scale(x)
-set.seed(42)
-purity <- function(tab) round(sum(apply(tab, 2, max)) / sum(tab), 4)
+Q: Explain the K-Means algorithm and its limitations.
+A: Choose k initial centroids -> assign each point to its nearest centroid -> recompute centroids as cluster means -> repeat until convergence (minimizing WCSS).
+Limitations: must specify k upfront, sensitive to initial centroids and outliers, numeric data only, assumes spherical clusters.
 
-# Part A: K-Means (Elbow method to choose K)-----------------
-wss <- sapply(1:10, function(k) kmeans(x_scaled, centers = k, nstart =
-10)$tot.withinss)
-cat("=== K-Means: WCSS for K = 1 to 10 ===\n")
-print(round(wss, 2))
-plot(1:10, wss, type = "b", pch = 19,
-xlab = "Number of clusters (K)", ylab = "Total within-cluster SS",
-main = "Elbow Method")
-# K-Means with K = 3
-km <- kmeans(x_scaled, centers = 3, nstart = 25)
-cat("\nCluster sizes:", km$size, "\n")
-cat("\nCluster centers (scaled):\n")
-print(round(km$centers, 3))
-cat("\nBetween SS / Total SS:", round(km𝑏𝑒𝑡𝑤𝑒𝑒𝑛𝑠𝑠/𝑘𝑚totss, 4), "\n")
-cat("\nCluster vs actual Species:\n")
-tab_km <- table(Species = iris𝑆𝑝𝑒𝑐𝑖𝑒𝑠, 𝐶𝑙𝑢𝑠𝑡𝑒𝑟 = 𝑘𝑚cluster)
-print(tab_km)
-cat("Purity:", purity(tab_km), "\n")
-plot(x_scaled[, 3], x_scaled[, 4], col = km$cluster, pch = 19,
-xlab = "Petal Length (scaled)", ylab = "Petal Width (scaled)",
-main = "K-Means Clustering (K = 3)")
-points(km𝑐𝑒𝑛𝑡𝑒𝑟𝑠[, 3], 𝑘𝑚centers[, 4], pch = 8, cex = 2, lwd = 2)
+Q: How do you choose k, and why scale the data?
+A: Using the Elbow Method (plotting total WCSS vs. k and picking the bend) or silhouette width. Scaling (scale()) is needed because Euclidean distance is dominated by features with larger units/ranges.
 
-#Part B: Hierarchical Clustering --------------------------
-d <- dist(x_scaled, method = "euclidean")
-for (m in c("single", "complete", "average")) {
-hc <- hclust(d, method = m)
-groups <- cutree(hc, k = 3)
-tab <- table(Species = iris$Species, Cluster = groups)
-cat("\n=== Hierarchical (", m, " linkage), K = 3 ===\n", sep = "")
-print(tab)
-cat("Purity:", purity(tab), "\n")
-}
-# Dendrogram for complete linkage
-hc <- hclust(d, method = "complete")
-plot(hc, labels = FALSE, hang = -1, main = "Dendrogram (Complete Linkage)",
-xlab = "Iris records", sub = "")
-rect.hclust(hc, k = 3, border = 2:4)
+Q: Hierarchical Clustering - Agglomerative vs. Divisive?
+A: Builds a tree of clusters (dendrogram) without fixing k beforehand. Agglomerative (hclust()) is bottom-up: each point starts alone and closest pairs merge repeatedly. Divisive is top-down: starts with one cluster and splits.
 
+Q: Explain the linkage methods.
+A:
+- Single: minimum distance between clusters (can cause chaining).
+- Complete: maximum distance (compact clusters).
+- Average: mean of all pairwise distances.
+- Ward's: minimizes the increase in within-cluster variance.
+
+Q: K-Means vs. Hierarchical Clustering?
+A: K-Means is faster and scales to large datasets, but needs k upfront and depends on initialization. Hierarchical is deterministic and reveals the full hierarchy, but is slower and memory-heavy for large distance matrices.
