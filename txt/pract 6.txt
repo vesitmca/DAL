@@ -1,19 +1,15 @@
-#To Implement the commands for Correlation plots
-#PROGRAM 1:
-#CODE: [DATA PREPARATION]
+Q: How did you detect outliers programmatically?
 
-data_subset <- mtcars[, c("mpg", "disp", "hp", "drat", "wt", "qsec")]
-cor_matrix <- cor(data_subset)
-print(round(cor_matrix, 2))
+Using boxplot.stats(iris$Sepal.Width)$out, which returned 4.4, 4.1, 4.2, 2.0.
 
-#CODE: [SCATTERPLOT MATRIX (BaseR)]
+Q: Pearson vs. Spearman vs. Kendall in cor()?
 
-pairs(data_subset, main = "Scatterplot Matrix")
-panel.cor <- function(x, y, ...) {
-usr <- par("usr"); on.exit(par(usr))
-par(usr = c(0, 1, 0, 1))
-r <- round(cor(x, y), 2)
-text(0.5, 0.5, r, cex = 1.5 * abs(r) + 0.5)
-}
-pairs(data_subset, lower.panel = panel.smooth, upper.panel = panel.cor)
+pearson (default): linear relationship on numeric data, sensitive to outliers. spearman: rank-based, captures monotonic relationships, robust to outliers. kendall: concordant/discordant pairs for ordinal/small datasets.
 
+Q: What does corrplot() show with method = "circle", "number", and "color"?
+
+Circle size and color intensity show the magnitude and sign of correlation (blue = positive, red = negative).
+
+Q: Does correlation imply causation?
+
+No—it only measures strength and direction of association (-1 to +1). High correlation between predictors also signals multicollinearity.
