@@ -1,11 +1,17 @@
-Q: Which data structures are homogeneous vs. heterogeneous?
+Which R data structures are homogeneous vs. heterogeneous?
 
-Homogeneous (same type): Vector (1D), Matrix (2D), Array (nD). Heterogeneous (mixed types): List and Data Frame (columns can differ in type).
+Homogeneous (single data type only): Vector (1D), Matrix (2D), Array (nD).
 
-Q: Difference between [ ], [[ ]], and $ on a list?
+Heterogeneous (can hold mixed types): List and Data Frame (columns can have different types).
 
-[ ] returns a sub-list; [[ ]] and $ extract the actual element itself (student$name, student[["marks"]]).
+Q: Difference between a Matrix and a Data Frame?
 
-Q: What do prop.table() and addmargins() do on table()?
+A matrix requires every element to be the same data type. A data frame is a tabular structure where each column is a vector, so different columns can hold numbers, text, and factors simultaneously.
 
-prop.table() converts frequency counts into proportions. addmargins() appends row and column Sum totals to a contingency table.
+Q: What is a Factor and why is it used?
+
+A factor stores categorical variables as distinct levels backed by integer codes internally. It saves memory and ensures statistical models treat categories properly instead of as plain text.
+
+Q: What is a Contingency Table?
+
+A frequency table (table()) that counts occurrences of single categories (one-way) or combinations of two categories (two-way cross-tabulation).
