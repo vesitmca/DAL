@@ -1,0 +1,221 @@
+DATA ANALYTICS & BUSINESS INTELLIGENCE
+Comprehensive Viva Voce Questionnaire (Practicals 1–15)
+Conceptual & Theory-Focused Q&A  |  Simple 3–4 Line Explanations  |  No Coding Questions
+===================================General Questions============================================
+Vectors
+A vector is an ordered list or collection of elements (like numbers or text) stored together in a single sequence. In data and math, vectors can represent a single row of features, a list of values, or direction and magnitude in space. Keeping values in a vector lets you apply operations—like addition, filtering, or averaging—to all elements cleanly at once.
+Sets
+A set is an unordered collection of distinct elements with no duplicates. Unlike a list or vector where order and repetition can matter, a set focuses on membership—whether an item belongs to the group—and supports operations like union (combining), intersection (common items), and difference.
+Matrix (1D, 2D, 3D)
+A matrix is a structured grid of values arranged across dimensions, where elements typically share the same data type:
+* 1D (One-Dimensional): A single line or row/column of elements—essentially a 1D array or vector.
+* 2D (Two-Dimensional): A flat table with rows and columns (like a spreadsheet or classic matrix), used for tabular data or grayscale images.
+* 3D (Three-Dimensional): Multiple 2D layers stacked together (rows, columns, and depth/slices), used for things like color images (Red, Green, Blue channels) or time-indexed tables.
+Algorithms
+An algorithm is a step-by-step set of clear rules or instructions followed to solve a problem, process data, or make a decision. In data analytics and machine learning, algorithms take input data, find patterns or calculate outputs—such as sorting records, grouping similar items, or predicting categories—and return a result.
+Types of Clustering
+Clustering is an unsupervised way to group similar data points together without pre-labeled answers. Main types include:
+* Partitioning clustering (e.g., K-Means): Splits data into a chosen number (K) of distinct, non-overlapping clusters around center points.
+* Hierarchical clustering: Builds a tree-like hierarchy of clusters either by merging smaller groups upward or splitting larger groups downward.
+* Density-based clustering: Groups points that are tightly packed together in dense regions and treats sparse, isolated points as noise or outliers.
+* Model-based / distribution clustering: Assumes data comes from a mix of probability distributions (such as Gaussian clusters) and assigns points based on likelihood.
+Bayes' Theorem
+Bayes' theorem is a probability rule that updates how likely an event or hypothesis is after you observe new evidence. It combines the prior probability (what you believed beforehand), the likelihood (how probable the evidence is under that hypothesis), and the evidence overall. In classification (like Naive Bayes), it helps pick the most probable category given a set of observed features.
+Explain K-Means
+K-Means groups data into K clusters by repeating two steps until clusters stop changing:
+1. Assign: Each data point is assigned to whichever of the K cluster centers (centroids) is closest to it (usually using distance).
+2. Update: Each centroid is recalculated as the average (mean) of all points currently assigned to that cluster.
+It repeats these assign-and-update steps until the centroids settle and assignments stabilize, aiming to keep points inside each cluster close to their center.
+What is K-Means Basically?
+Basically, K-Means is a simple way to split a dataset into K compact groups where items inside the same group are similar to each other and different from other groups. You pick how many groups (K) you want beforehand, and the method finds K central points to represent each group's average.
+Top-Down vs. Bottom-Up
+These describe two opposite directions of problem-solving or hierarchy building:
+* Top-Down: Starts with the big picture, whole system, or single large group and breaks it down step by step into smaller parts, sub-problems, or sub-clusters (also called divisive when splitting clusters).
+* Bottom-Up: Starts with individual details, small pieces, or single data points and combines them step by step to build larger structures, solutions, or clusters (also called agglomerative when merging clusters).
+What is R?
+R is a programming language built for statistical computing and data analysis. It provides an interactive environment and interface to clean, manipulate, and analyze data, along with built-in tools for creating graphs and charts for simple visualization. It also lets you install extra packages from online repositories/servers whenever you need specialized models, plots, or analytical features. 
+Set vs. List vs. Data Frame vs. Matrix vs. Vector (in R)-----------------------------------------------------------
+* Vector: A one-dimensional sequence of elements that all share the same data type (such as all numbers or all text). In R, it is the most basic building block—even a single number is treated as a length-1 vector—and is ideal for fast math, filtering, and column-level operations. 
+* Matrix: A two-dimensional grid of rows and columns where every cell must share the same data type. It is built for uniform numeric or logical math (like matrix multiplication, transposes, and row/column sums), so mixing text with numbers coerces the whole grid into text. 
+* Data Frame: A two-dimensional table (rows and columns) where each column can have its own data type (for example, character names alongside numeric ages and logical pass flags) as long as all columns have the same length. It is the standard structure for CSV/spreadsheet-style datasets in R. 
+* List: A flexible, heterogeneous container that can hold elements of completely different types and lengths—including vectors, matrices, data frames, functions, or nested lists. Unlike atomic vectors or matrices, a list does not force coercion across its members. 
+* Set (conceptually in R): R does not have a dedicated built-in "set" data structure like some other languages; instead, sets are represented using vectors with duplicates removed (for example via unique()), and set operations like union, intersection, and difference are performed on those vectors.
+Other Data-Storing Methods in R-----------------------------------------------------------------------
+* Factors: Vectors stored with predefined categories (levels) and integer codes underneath, used for categorical variables and ordered rankings (such as education levels). 
+* Arrays: Multi-dimensional generalizations of matrices (such as 3D grids of rows, columns, and layers) that still require all elements to share one data type.
+* Tables (Contingency / Frequency Objects): Specialized structures that store counts or proportions across one or more categorical variables, useful for summaries and cross-tabulations. 
+* Tibbles (Tidyverse Data Frames): A modern reimagining of data frames that prints more cleanly, avoids accidental column-type conversions, and keeps row/column behavior more predictable.
+* Data Tables (data.table): An enhanced tabular structure built for very high-speed grouping, filtering, and in-place updates on large datasets.
+* Functions and Environments: R can also store data inside closures/environments (key-value frames used for scoping, caching, and state), and S3/S4/R6 objects wrap structured data (often lists or attributes) alongside methods for specialized models and outputs.
+* External / Disk-Backed Formats (beyond in-memory objects): For datasets larger than RAM or long-term storage, R workflows also rely on RDS/RData files (serialized R objects), CSV/TSV/Excel files, Parquet/Feather columnar files, and SQL databases or out-of-memory connections. 
+Basic Usage
+* Put the file name (or full path) in quotes and assign it to a variable: df <- read.csv("data1.csv"). 
+* Use forward slashes (/) or double backslashes (\\) in Windows paths, e.g., df <- read.csv("C:/Users/Name/Downloads/data1.csv").
+
+===================================Practical Questions============================================
+---------------------------  Practical 1: R Environment & Basic Arithmetic Operations -----------------------------
+Q1. What is R, and why is it widely used in data analytics?
+Ans: R is an open-source programming language and software environment built specifically for statistical computing and graphics. It is widely used because it offers thousands of free packages for data cleaning, modeling, and visualization. Unlike general-purpose languages, R makes working with vectors, tables, and complex mathematical formulas very fast and intuitive.
+Q2. What is the difference between regular division, integer division, and modulus?
+Ans: Regular division gives the exact quotient including decimals, such as 7 divided by 2 equaling 3.5. Integer division discards the decimal part and returns only the whole number quotient, which is 3. Modulus returns the remainder left over after dividing one number by another, which would be 1 in this case.
+Q3. Why do we need to convert user input into numeric format before doing math in R?
+Ans: Whenever a user types something into the console, R initially reads and stores it as plain text (character data). You cannot perform arithmetic like addition or subtraction on text strings, because R will throw an error. Converting the input into numeric format tells R to treat the typed characters as actual numbers.
+Q4. What is variable assignment, and what are the common data types in R?
+Ans: Variable assignment means storing a value under a meaningful name so you can reuse it later in calculations without retyping it. The most common basic data types in R are numeric (decimal or whole numbers), integer (explicit whole numbers), character (text strings), and logical (TRUE or FALSE values).
+Q5. What is the difference between the console and the script editor in R?
+Ans: The console executes one command immediately as soon as you press Enter, which is great for quick tests or seeing instant results. However, commands typed in the console are not saved neatly for reuse. A script editor lets you write, organize, save, and rerun an entire sequence of commands whenever you need.
+-------------------------  Practical 2: Basic R Commands (Binding Rows & Columns)-------------------------------
+Q1. What is the difference between binding by columns and binding by rows?
+Ans: Column binding places vectors or datasets side by side as new vertical columns, which requires them to have the same number of rows. Row binding stacks vectors or datasets on top of each other as new horizontal rows, which requires them to have the same number of columns.
+Q2. When you combine text data and numeric data using column or row binding, what happens?
+Ans: In R, standard matrices created by basic binding can only hold one single data type at a time. When you mix text (like names) with numbers (like ages), R automatically converts all the numbers into text strings. This process is called coercion, and it prevents you from doing direct math on the age column afterward.
+Q3. Why does R give a warning when you combine two objects of unequal length?
+Ans: R tries to complete the operation using a rule called recycling, where it repeats the shorter object from the beginning to match the length of the longer one. If the longer length is not an exact multiple of the shorter one, R shows a warning. In real projects, this warning usually means your data is misaligned or missing a value.
+Q4. What is the practical difference between storing records in columns versus rows?
+Ans: Storing each variable (like Name or Age) as a column and each person as a row is the standard tabular format used in analytics. It makes filtering, sorting, and calculating averages across a column much easier. Putting people as columns and variables as rows makes the table harder to read and analyze as more records are added.
+Q5. Why is it better to use a data frame instead of basic binding when mixing names and ages?
+Ans: A data frame allows every column to keep its own natural data type independently. That means the Name column stays as text while the Age column stays as numeric, so you can calculate average age or plot it immediately. Basic binding forces everything into a single type, which destroys numeric properties when text is present.
+--------------------------------------------  Practical 3: Data Preprocessing Techniques-------------------------------------
+Q1. Why is data preprocessing necessary before building any analytical model?
+Ans: Real-world datasets are almost always messy, containing missing values, inconsistent column names, and irrelevant fields. If you feed dirty data directly into a chart or algorithm, the results will be inaccurate or misleading. Preprocessing cleans, organizes, and transforms raw data into a reliable format ready for analysis.
+Q2. Why did we replace missing salaries with the mean salary instead of deleting those rows?
+Ans: Deleting rows with missing values reduces your dataset size and can throw away other useful information stored in those same rows. Replacing a missing numeric value with the average (mean) preserves the row count and keeps the overall average of the column unchanged. However, for text fields like Department, we use a label like Unknown instead.
+Q3. When is it better to replace missing numeric values with the median instead of the mean?
+Ans: The mean is heavily affected by extreme outliers—for example, if one executive earns ten times more than everyone else, the mean salary becomes unrealistically high. In skewed datasets with extreme outliers, the median (the middle value) gives a much more representative fill value than the mean.
+Q4. Why do we convert categorical text data into numeric codes?
+Ans: Many statistical formulas and machine learning models can only perform math on numbers, not on words like Active or Inactive. Converting categories into numeric codes (such as 1 for Active and 0 for Inactive) lets algorithms process those columns mathematically. This technique is called encoding categorical data.
+Q5. What is data reduction using subsetting, and why is it helpful?
+Ans: Subsetting means keeping only the specific rows and columns you actually need for a particular question, such as filtering only Tech employees earning above a threshold. It reduces memory usage, speeds up calculations, and removes clutter so you can focus clearly on the relevant segment of data.
+---------------------------  Practical 4: R Data Structures (Vectors, Matrices, Lists, Factors, Data Frames & Tables)-----------------------------
+Q1. What is the main difference between a vector, a matrix, and a list?
+Ans: A vector is a one-dimensional sequence where every element must be the same data type. A matrix is a two-dimensional grid of rows and columns, and it also requires all elements to share the same data type. A list is the most flexible structure because it can hold completely different data types together, including numbers, text, vectors, and even other lists.
+Q2. Why are factors used for categorical variables instead of plain text?
+Ans: A factor explicitly stores categories as distinct groups (called levels) rather than random text strings. This prevents typos from creating accidental extra groups and allows you to define a logical order, such as Bachelor, Master, and PhD. Statistical models and charts in R automatically treat factors properly as categories.
+Q3. What is the difference between a nominal factor and an ordered factor?
+Ans: A nominal factor represents categories that have no natural ranking or order, such as Male and Female or city names. An ordered factor represents categories that follow a clear hierarchy from lowest to highest, such as education levels or customer satisfaction ratings. Ordering matters when you compare or summarize groups.
+Q4. How is a data frame different from a matrix?
+Ans: Although both look like rectangular tables with rows and columns, a matrix forces every cell in the entire table to have the exact same data type. A data frame only requires elements within the same column to share a type, allowing one column to be text, another numeric, and another logical. This makes data frames ideal for real-world datasets.
+Q5. What is the purpose of a frequency table and a cross-tabulation (contingency) table?
+Ans: A simple frequency table counts how many times each category appears in a single variable, such as counting students per department. A cross-tabulation table compares two categorical variables at once—like Department versus Grade—to reveal patterns between them. Converting counts into proportions makes it easier to compare groups of different sizes.
+-----------------------------Practical 5: Charts and Graphs for Data Visualization-----------------------------
+Q1. What is the difference between a histogram and a bar chart?
+Ans: A histogram is used for continuous numeric data (like exam scores) and groups values into touching ranges called bins to show the overall distribution shape. A bar chart is used for separate, discrete categories (like Electronics, Apparel, or Books) with gaps between the bars. Using them interchangeably can misrepresent the underlying data.
+Q2. What information can you read from a boxplot?
+Ans: A boxplot visually summarizes a numeric variable using five key values: minimum, first quartile, median, third quartile, and maximum. The box itself shows where the middle 50% of the data lies, and the line inside marks the median. Any isolated dots far outside the whiskers immediately highlight potential outliers.
+Q3. When should you choose a line graph over a scatter plot?
+Ans: A line graph connects data points in sequence and is best for showing trends or changes over time, such as monthly temperature rising from January to June. A scatter plot leaves points unconnected and is best for checking whether a relationship exists between two numeric variables, such as study hours and test marks.
+Q4. What is the purpose of adding a trend line to a scatter plot?
+Ans: A trend line (regression line) cuts through the cloud of points to show the overall direction and strength of the relationship. If the line slopes upward, both variables increase together; if it slopes downward, one decreases as the other rises. It helps viewers spot the general pattern quickly without being distracted by individual noise.
+Q5. Why should pie charts be used carefully and only with a few categories?
+Ans: Pie charts show parts of a whole as slices of a circle, which works nicely when you have 3 to 5 clear categories with noticeably different sizes. When there are too many categories or slices with nearly equal percentages, human eyes struggle to compare angles accurately. In those cases, a sorted bar chart is much clearer to read.
+-----------------------------  Practical 6: Correlation Plots & Relationships-----------------------------
+Q1. What is correlation, and what does its value range tell us?
+Ans: Correlation measures both the strength and direction of a linear relationship between two numeric variables on a scale from -1 to +1. A value near +1 means both variables move strongly upward together, while a value near -1 means one drops as the other rises. A value near 0 means there is little to no straight-line relationship between them.
+Q2. In the mtcars dataset, why is the correlation between weight (wt) and mileage (mpg) negative?
+Ans: A negative correlation means that as one variable increases, the other tends to decrease. In cars, heavier vehicles require more engine power and fuel to move, so as weight goes up, miles per gallon goes down. This matches common real-world automotive physics and shows up as a downward-sloping pattern in a scatter plot.
+Q3. What is a correlation matrix?
+Ans: A correlation matrix is a square table that shows the correlation coefficient between every pair of numeric variables in a dataset at once. The diagonal line running from top-left to bottom-right always contains 1.0 because every variable is perfectly correlated with itself. It is also symmetric, meaning the top half mirrors the bottom half.
+Q4. What is the main advantage of a scatterplot matrix?
+Ans: A scatterplot matrix arranges small scatter plots for every pair of variables in a single grid so you can inspect an entire dataset visually at a glance. By putting smooth trend lines on one half and numeric correlation values on the other, it reveals both linear patterns and unusual curves or outliers that a plain number might miss.
+Q5. Does a strong correlation between two variables prove that one causes the other?
+Ans: No, correlation never proves causation by itself. Two variables can move together purely by coincidence, or because both are influenced by a hidden third variable. For example, ice cream sales and drowning incidents correlate strongly in summer—not because ice cream causes drowning, but because hot weather increases both.
+-----------------------------Practical 7: Normal & Binomial Distributions, Univariate & Bivariate Analysis-----------------------------
+Q1. What is the difference between a Binomial distribution and a Normal distribution?
+Ans: A Binomial distribution models discrete counts of successes across a fixed number of independent yes/no trials, such as counting heads in 10 coin flips. A Normal distribution models continuous measurements that cluster symmetrically around an average in a bell-shaped curve, such as heights, weights, or IQ scores.
+Q2. What do the four types of distribution functions (density, cumulative, quantile, and random) represent?
+Ans: The density function gives the probability or curve height at one exact value. The cumulative function gives the total probability of getting a value less than or equal to a target. The quantile function works in reverse to find the cutoff value for a given percentile, while the random function generates simulated sample values from that distribution.
+Q3. What is univariate analysis, and which statistics are commonly checked?
+Ans: Univariate analysis examines only one single variable at a time to understand its center, spread, and shape. Common statistics include the mean (average), standard deviation (average spread from the mean), and interquartile range or IQR (spread of the middle 50%). Visuals like histograms and boxplots usually accompany these numbers.
+Q4. What is bivariate analysis, and how does it differ from univariate analysis?
+Ans: Bivariate analysis explores the relationship between two variables simultaneously to see if changes in one relate to changes in the other. For two numeric variables, we use correlation and scatter plots (like sepal length vs. petal length). For one numeric and one categorical variable, we use side-by-side boxplots (like sepal length across species).
+Q5. What does the Interquartile Range (IQR) tell us compared to standard deviation?
+Ans: Both measure how spread out the data is, but standard deviation uses every single data point and can be stretched dramatically by outliers. IQR only measures the distance between the 25th percentile and the 75th percentile (the middle half of the data). Because it ignores the extreme ends, IQR is a more reliable measure of spread when outliers exist.
+-----------------------------Practical 8: Apriori Algorithm & Market Basket Analysis-----------------------------
+Q1. What is Market Basket Analysis, and where is it used in real life?
+Ans: Market Basket Analysis is a data mining technique used to find items that customers frequently buy together in the same transaction. Supermarkets and e-commerce sites use it to decide product placement on shelves, design combo discounts, and power recommendation engines like 'customers who bought this also bought that.'
+Q2. What do Support, Confidence, and Lift mean in association rules?
+Ans: Support tells you how frequently a combination of items appears across all transactions in the dataset. Confidence tells you how likely a customer is to buy item B given that they already placed item A in their basket. Lift measures whether A and B actually occur together more often than pure chance—a lift above 1 indicates a genuine positive association.
+Q3. Why is Lift often considered more useful than Confidence alone?
+Ans: Confidence can be misleading when the recommended item (like milk or bread) is already bought by almost everyone regardless of what else is in the basket. A rule might show 80% confidence simply because the item is very popular overall. Lift adjusts for that baseline popularity so you can tell whether the rule is truly meaningful.
+Q4. What is the purpose of setting minimum support and confidence thresholds in Apriori?
+Ans: A store with thousands of items can generate millions of possible item combinations, most of which are rare or useless noise. Setting minimum thresholds prunes away infrequent combinations early in the algorithm. This makes the process much faster and ensures you only review strong, actionable rules.
+Q5. What is the core idea behind the Apriori principle?
+Ans: The Apriori principle states that if a group of items is infrequent in the dataset, any larger group containing those same items must also be infrequent. For example, if very few people buy both soap and apples together, even fewer will buy soap, apples, and milk together. This shortcut saves huge amounts of computation time.
+-----------------------------Practical 9: Simple & Multiple Linear Regression-----------------------------
+Q1. What is the difference between simple linear regression and multiple linear regression?
+Ans: Simple linear regression predicts a numeric outcome using just one single input variable, such as predicting car mileage solely from car weight. Multiple linear regression uses two or more input variables together—such as weight and horsepower—to build a more accurate and realistic prediction model.
+Q2. What is a residual in linear regression?
+Ans: A residual is the vertical distance or error between the actual observed value and the value predicted by the regression line. If the actual mileage is higher than predicted, the residual is positive; if it is lower, the residual is negative. A good regression model keeps residuals small and randomly scattered around zero.
+Q3. What does R-squared tell us about a regression model?
+Ans: R-squared measures what percentage of the variation in the target variable is explained by our model's input variables. It ranges from 0% to 100%, where higher values generally indicate a better fit to the data. When comparing models with multiple inputs, Adjusted R-squared is preferred because it penalizes adding useless variables.
+Q4. What are the four standard diagnostic plots used to check regression assumptions?
+Ans: The Residuals vs Fitted plot checks whether the relationship is straight and errors have constant spread. The Normal Q-Q plot checks whether the residuals follow a normal bell curve. The Scale-Location plot verifies uniform variance (homoscedasticity), and the Residuals vs Leverage plot spots influential outliers that heavily pull the regression line.
+Q5. Why do we need to check diagnostic plots instead of only trusting the model summary?
+Ans: Summary numbers like R-squared can look deceptively good even when a straight line is a terrible fit for curved data or when a single extreme outlier hijacks the slope. Visual diagnostic plots reveal hidden flaws like curvature, unequal error spread, or influential points so you know whether you can actually trust the model's predictions.
+-----------------------------Practical 10: Classification Algorithms (Naive Bayes, KNN, ID3 & C4.5) -----------------------------
+Q1. What is classification, and why do we split data into training and testing sets?
+Ans: Classification is a supervised learning task where a model predicts a category or label, such as classifying an iris flower into a species or deciding whether to play tennis. We split data into training (e.g., 70%) and testing (e.g., 30%) sets so the model learns patterns from one portion and is fairly evaluated on unseen data it has never memorized.
+Q2. Why is the Naive Bayes algorithm called 'naive'?
+Ans: Naive Bayes calculates the probability of each class using Bayes' theorem while making a strong assumption that every input feature is completely independent of the others. In real life, features like petal length and petal width are often related, so this assumption is 'naive.' Even so, the algorithm is fast, simple, and performs surprisingly well.
+Q3. How does K-Nearest Neighbour (KNN) classify a new data point?
+Ans: KNN does not build an explicit formula during training; it simply stores the existing labeled points. When a new point arrives, KNN measures the distance (typically Euclidean distance) to all stored points and finds the K closest neighbors. It then assigns the new point whichever class wins the majority vote among those neighbors.
+Q4. How do we choose the value of K in KNN, and why is an odd number often preferred?
+Ans: If K is too small (like K=1), the model becomes overly sensitive to random noise and outliers. If K is too large, it smooths out local patterns and lets the largest overall class dominate. Picking an odd number (like 3, 5, or 7) helps prevent awkward tie votes when classifying between two groups.
+Q5. What is the difference between ID3 and C4.5 decision trees?
+Ans: ID3 builds a decision tree by choosing the split attribute with the highest Information Gain (greatest reduction in entropy or disorder), but it tends to unfairly favor attributes with many unique values. C4.5 improves on ID3 by using Gain Ratio, which divides Information Gain by Split Info to penalize attributes that split data into too many tiny branches.
+-----------------------------Practical 11: Clustering Algorithms (K-Means & Hierarchical Clustering) -----------------------------
+Q1. How is clustering different from classification?
+Ans: Classification is supervised learning, meaning the data already has correct answer labels (like Species) that teach the model what to predict. Clustering is unsupervised learning, where labels are completely hidden or absent. The algorithm automatically groups similar records together purely based on their feature patterns and distances.
+Q2. Why did we scale (standardize) the iris features before running K-Means and hierarchical clustering?
+Ans: Both K-Means and hierarchical clustering rely heavily on Euclidean distance to decide which points are close together. If one column has huge numbers (like salary in thousands) and another has tiny numbers (like age), the huge column will completely dominate the distance calculation. Scaling puts all features on an equal footing.
+Q3. What is the Elbow Method in K-Means clustering?
+Ans: The Elbow Method helps you pick the best number of clusters (K) by plotting the total within-cluster sum of squares (error/compactness) against different values of K. As K increases, error always drops, because more clusters mean tighter groups. You look for the 'elbow' bend where adding extra clusters stops giving a big improvement.
+Q4. What is the difference between K-Means clustering and hierarchical clustering?
+Ans: K-Means requires you to specify the number of clusters (K) upfront and groups points around moving center points called centroids. Hierarchical clustering builds a tree-like diagram called a dendrogram by gradually merging the closest points or clusters step by step. You can then 'cut' the dendrogram at any height to choose K afterward.
+Q5. What do single, complete, and average linkage mean in hierarchical clustering?
+Ans: Linkage defines how distance is measured between two existing clusters when deciding which pair to merge next. Single linkage uses the shortest distance between the closest two points across clusters. Complete linkage uses the farthest distance between the most distant points, while average linkage uses the mean distance between all pairs of points across the two clusters.
+-----------------------------Practical 12: Data Visualization Techniques in Tableau-----------------------------
+Q1. What is the difference between Dimensions and Measures in Tableau?
+Ans: Dimensions are qualitative or categorical fields—such as City, Category, or Order Date—that slice and group your data. Measures are quantitative numeric fields—such as Sales or Cost—that Tableau automatically aggregates using functions like SUM or AVG. Dropping a dimension creates headers or panes, while dropping a measure creates numeric axes.
+Q2. In Tableau, what do blue pills and green pills represent?
+Ans: Blue pills represent discrete fields, which contain separate, distinct values that create individual headers, labels, or categories in the view. Green pills represent continuous fields, which form an unbroken numeric or date scale that creates a continuous axis. For example, a blue Month pill separates months as labels, while a green Month pill draws a continuous timeline.
+Q3. Why did we see only a single dot at first when creating the Sales vs Cost scatter plot?
+Ans: By default, Tableau automatically aggregates measures to the level of detail defined by the dimensions currently in the view. With no dimensions placed on the sheet, Tableau added up all 12 transactions into one total Sales value and one total Cost value, giving just one mark. Dragging the unique Record ID onto Detail forced Tableau to display one mark per transaction.
+Q4. Which chart type did we choose for each business question in Practical 12, and why?
+Ans: We used a bar chart for City Sales because bars make comparing discrete categories easy—showing Mumbai led at INR 36,000. We used a line chart for Monthly Sales to clearly reveal the upward trend of INR 5,000 per month over time. Finally, we used a scatter plot for Sales vs Cost to inspect the relationship between two numeric measures.
+Q5. Why should we avoid saying that higher sales 'caused' higher cost based on our scatter plot?
+Ans: Our dataset only contains 12 synthetic records covering three months and four cities. While the scatter plot shows that cost tends to rise alongside sales, observing two numbers rising together in a small sample does not prove cause and effect. Real-world causal conclusions require much larger data and controlled analysis.
+-----------------------------Practical 13: Geographic Data & Spatial Visualizations in Tableau-----------------------------
+Q1. Why is a symbol (point) map more suitable than a filled (choropleth) map for our dataset?
+Ans: A filled map shades entire geographic regions like states or countries, which requires boundary polygons and compares regions against each other. Because all four of our cities—Mumbai, Pune, Nashik, and Nagpur—lie inside the single state of Maharashtra, a filled state map would just show one shaded block. A symbol map places distinct circles at each city's exact coordinates.
+Q2. Why must Latitude and Longitude be changed from SUM to AVG when plotting cities?
+Ans: Each city appears multiple times in the dataset across January, February, and March. If Tableau uses SUM, it adds a city's latitude and longitude three times, pushing the plotted marker wildly off the map into the wrong part of the world. Using AVG returns the exact single coordinate pair so each city lands accurately in its true location.
+Q3. What is a Geographic Role in Tableau, and why is using supplied coordinates helpful?
+Ans: A Geographic Role tells Tableau that a column represents a real-world location type—like City, State, Latitude, or Longitude—so it knows how to draw a map. Using the exact latitude and longitude supplied in the CSV removes any ambiguity between places that share identical names in different states or countries.
+Q4. How do Size and Color work together on our City Map?
+Ans: Size encodes the magnitude of Sales so your eye immediately spots that Mumbai has the largest circle across all three months. Color encodes the calculated field Profit (Sales minus Cost), letting you compare profitability separately from raw revenue. Using two distinct visual cues lets one map answer two questions simultaneously.
+Q5. Why is adding a Month filter useful on a geographic map?
+Ans: Without a date filter, all three months are combined into a single total, hiding whether a city performed consistently or had a sudden spike in just one month. Filtering by month (like January 2026) lets the viewer step through time and verify that Mumbai led sales in every single month individually.
+-----------------------------Practical 14: Reports & Interactive Dashboards in Tableau-----------------------------
+Q1. What is the difference between a report (crosstab) and a dashboard in Tableau?
+Ans: A report is a structured text table focused on showing exact numbers, measures, and grand totals so readers can verify precise figures (like INR 102,000 in sales). A dashboard brings multiple visual charts, maps, and reports together onto one interactive canvas so decision-makers can monitor and explore patterns all at once.
+Q2. What are Measure Names and Measure Values used for in Tableau?
+Ans: Measure Names and Measure Values are special fields automatically generated by Tableau that let you display multiple numeric measures inside the same single table or axis. In our City Report, placing Measure Names on Columns and Measure Values on Text allowed us to show Cost, Profit, and Sales cleanly side by side for each city.
+Q3. What is the difference between a regular filter card and a 'Use as Filter' action?
+Ans: A regular filter card sits on the side of the dashboard where users pick items from a checklist or dropdown menu to limit the data across chosen sheets. A 'Use as Filter' action turns a chart itself into an interactive control—for example, clicking the Mumbai bar directly filters the map, line chart, and report to show only Mumbai.
+Q4. Why do we use 'Apply to Worksheets -> All Using This Data Source' on dashboard filters?
+Ans: By default, a filter you add to a dashboard may only affect the single worksheet it came from, leaving the other charts displaying unfiltered totals and causing confusion. Applying the filter to all worksheets using that data source ensures every chart, map, and table updates together in sync whenever the user changes a selection.
+Q5. Why is a tiled layout with a fixed dashboard size (such as 1200 x 800) often preferred?
+Ans: A tiled layout neatly snaps sheets into a non-overlapping grid, keeping alignment crisp and professional without charts accidentally covering each other. Setting a fixed size guarantees that the dashboard looks consistent and readable on standard screens instead of squishing or stretching unpredictably when resized.
+-----------------------------Practical 15: Advanced Functions in Tableau (LOD, Table Calculations & Parameters) -----------------------------
+Q1. What is the difference between a row-level calculation and an aggregate calculation?
+Ans: A row-level calculation—like Profit = Sales minus Cost—runs independently on every single record in the dataset before grouping. An aggregate calculation—like Profit Margin = SUM(Profit) divided by SUM(Sales)—computes totals first and then divides them. Using the ratio of sums (31.37%) gives the true overall margin rather than a misleading average of individual margins.
+Q2. What is a Running Total table calculation, and why did February show 63,000 instead of 34,000?
+Ans: A table calculation runs strictly on the marks currently visible in your chart rather than on the underlying raw table. A running total accumulates values sequentially across the table—so February adds January's sales (29,000) to February's sales (34,000) to reach 63,000. March then adds 39,000 to reach the grand cumulative total of 102,000.
+Q3. What is a FIXED Level of Detail (LOD) expression, and why do we display it with MIN or ATTR?
+Ans: A FIXED LOD expression computes an aggregation at an exact level you specify (like City), completely ignoring whatever dimensions are placed in the view. Because Tableau writes that same city total onto every underlying source row, displaying it with SUM would multiply the answer by the number of rows. Using MIN or ATTR safely shows the true value once.
+Q4. Why did Mumbai stay at 36,000 with a normal January filter, but drop to 10,000 after adding the filter to Context?
+Ans: In Tableau's order of operations, FIXED LOD expressions are evaluated BEFORE ordinary dimension filters. That means a normal January filter hides February and March visually, yet FIXED still sees all three months (36,000). Promoting the date filter to a Context filter moves it ahead of FIXED in the pipeline, so Mumbai recalculates to January only (10,000).
+Q5. What is a Parameter in Tableau, and why doesn't it filter anything on its own?
+Ans: A parameter is a user-controlled dynamic input—such as a slider or number box for Top N—that replaces hard-coded constants. However, a parameter only stores the value the user picks; it has no effect on charts by itself. It only drives change once you link it inside a calculated field or a Top N filter.
+
